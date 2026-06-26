@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>发展与教育心理学 100 题测验</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">发展与教育心理学</p>
+        <h1>课堂 PPT 综合测验</h1>
+      </div>
+      <div class="score-pill" aria-live="polite">
+        <span id="answeredCount">0</span>/<span id="totalCount">100</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <h2>100 道题，每题 1 分</h2>
+          <p>选择题和填空题混合，答完每题会立刻显示正确或错误；做错时会给出正确答案和解析。交卷后汇总总分、错题和未答题。</p>
+        </div>
+        <div class="actions">
+          <button id="submitBtn" class="primary">交卷计分</button>
+          <button id="wrongOnlyBtn" class="secondary" disabled>只看错题</button>
+          <button id="resetBtn" class="secondary">重新答题</button>
+        </div>
+      </section>
+
+      <section id="resultPanel" class="result-panel hidden" aria-live="polite">
+        <div>
+          <p class="eyebrow">本次得分</p>
+          <h2><span id="scoreValue">0</span> 分</h2>
+          <p id="resultText"></p>
+        </div>
+        <div class="result-stats">
+          <span><strong id="rightCount">0</strong> 正确</span>
+          <span><strong id="wrongCount">0</strong> 错误</span>
+          <span><strong id="blankCount">0</strong> 未答</span>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <label>
+          章节筛选
+          <select id="chapterFilter">
+            <option value="all">全部章节</option>
+          </select>
+        </label>
+        <label>
+          跳转题号
+          <input id="jumpInput" type="number" min="1" max="100" placeholder="1-100" />
+        </label>
+        <button id="jumpBtn" class="secondary">跳转</button>
+      </section>
+
+      <section id="questionList" class="question-list"></section>
+
+      <section class="publish-panel">
+        <div>
+          <p class="eyebrow">手机答题</p>
+          <h2>发布到 GitHub Pages 后扫码进入</h2>
+          <p>本地打开时二维码会使用当前页面地址；发布后刷新页面，二维码会自动变成 GitHub Pages 地址。也可以手动粘贴你的发布链接。</p>
+          <div class="qr-input">
+            <input id="urlInput" type="url" placeholder="https://你的用户名.github.io/仓库名/" />
+            <button id="qrBtn" class="secondary">生成二维码</button>
+          </div>
+        </div>
+        <img id="qrImage" alt="测验网页二维码" />
+      </section>
+    </main>
+
+    <footer>
+      <p>题目依据本地课件资料整理。两份老版 PPT 转出的 PDF 为图片型，无法直接提取文字，因此题库以可稳定读取的 PPTX/PDF 内容为主，老版 PPT 内容仅作辅助参照。</p>
+    </footer>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
